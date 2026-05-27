@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食品系ブランド LP制作提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-mid: #EDE5D8;
+    --cream-dark: #D4C8B0;
+    --brown: #5C3D28;
+    --brown-mid: #7A5238;
+    --brown-light: #A07050;
+    --sage: #6B7B5C;
+    --sage-pale: #F0F3EC;
+    --black: #1A1510;
+    --text: #2A2018;
+    --text-mid: #5A4A38;
+    --text-light: #8A7868;
+    --border: #D8CEBB;
+    --border-light: #EAE4D8;
+    --white: #FDFAF5;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--cream); color:var(--text); line-height:1.85; font-size:15px; -webkit-text-size-adjust:100%; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(250,248,244,0.97); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 20px; height:56px; }
+  .nav-logo { display:flex; align-items:center; gap:8px; min-width:0; }
+  .nav-mark { width:28px; height:28px; background:var(--brown); border-radius:3px; display:flex; align-items:center; justify-content:center; color:var(--cream); font-size:12px; font-weight:700; flex-shrink:0; }
+  .nav-text { font-size:12px; color:var(--text-mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav-badge { font-size:10px; color:var(--brown); border:1px solid var(--brown); padding:3px 10px; border-radius:2px; white-space:nowrap; flex-shrink:0; }
+
+  .hero { background:var(--black); padding:88px 20px 64px; position:relative; overflow:hidden; border-bottom:1px solid rgba(92,61,40,0.3); }
+  .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 40%, rgba(160,112,80,0.12) 0%, transparent 60%); pointer-events:none; }
+  .hero-inner { position:relative; z-index:1; max-width:1060px; margin:0 auto; }
+  .hero-en { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:0.4em; color:rgba(255,255,255,0.4); text-transform:uppercase; margin-bottom:20px; }
+  .hero-title { font-family:'Noto Serif JP',serif; font-size:clamp(22px,5vw,38px); font-weight:400; line-height:1.7; color:var(--white); margin-bottom:20px; }
+  .hero-title em { font-style:normal; color:var(--cream-mid); }
+  .hero-sub { font-size:14px; color:rgba(255,255,255,0.6); line-height:2.1; max-width:540px; margin-bottom:28px; font-weight:300; }
+  .hero-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+  .hero-tag { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); font-size:11px; padding:5px 12px; border-radius:2px; color:rgba(255,255,255,0.65); }
+  .hero-cta { display:inline-block; background:var(--cream); color:var(--brown); padding:13px 30px; border-radius:2px; font-size:13px; font-weight:700; text-decoration:none; letter-spacing:0.05em; }
+
+  section { padding:72px 0; }
+  .container { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .sec-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.35em; color:var(--text-light); text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+  .sec-en::before { content:''; width:20px; height:1px; background:var(--cream-dark); }
+  .sec-title { font-family:'Noto Serif JP',serif; font-size:clamp(20px,4vw,28px); font-weight:400; color:var(--text); margin-bottom:14px; line-height:1.6; }
+  .sec-title em { font-style:normal; color:var(--brown); }
+  .sec-desc { font-size:14px; color:var(--text-mid); line-height:2.1; max-width:600px; font-weight:300; }
+
+  /* DESIGN CONCEPT */
+  .concept-section { background:var(--white); border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); }
+  .concept-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:40px; }
+  @media(min-width:640px){ .concept-grid { grid-template-columns:1fr 1fr; gap:16px; } }
+  @media(min-width:1024px){ .concept-grid { grid-template-columns:repeat(3,1fr); } }
+
+  .concept-card { background:var(--cream); border:1px solid var(--border-light); border-radius:4px; padding:24px; }
+  .concept-icon { font-size:24px; margin-bottom:10px; }
+  .concept-title { font-family:'Noto Serif JP',serif; font-size:14px; font-weight:500; color:var(--text); margin-bottom:6px; }
+  .concept-body { font-size:13px; color:var(--text-mid); line-height:2; font-weight:300; }
+
+  /* MOCK LP */
+  .mock-section { background:var(--cream-mid); }
+  .mock-browser { margin-top:40px; border:1px solid var(--border); border-radius:6px; overflow:hidden; box-shadow:0 16px 60px rgba(26,21,16,0.12); }
+  .browser-bar { background:#E8E4DC; padding:10px 14px; display:flex; align-items:center; gap:7px; border-bottom:1px solid var(--border); }
+  .b-dot { width:10px; height:10px; border-radius:50%; }
+  .b-url { flex:1; background:var(--white); border-radius:10px; padding:4px 12px; font-size:11px; color:#999; margin:0 10px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* Mock site */
+  .mock-nav { background:var(--white); padding:0 32px; display:flex; align-items:center; height:56px; border-bottom:1px solid var(--border-light); gap:20px; overflow:hidden; }
+  .mock-brand { font-family:'Cormorant Garamond',serif; font-size:18px; letter-spacing:0.15em; color:var(--brown); margin-right:auto; white-space:nowrap; font-weight:400; }
+  .mock-nav-link { font-size:11px; color:var(--text-light); white-space:nowrap; letter-spacing:0.05em; }
+  .mock-nav-en { font-size:10px; color:var(--text-light); letter-spacing:0.1em; }
+
+  /* FV */
+  .mock-fv { position:relative; min-height:300px; background:linear-gradient(160deg,#2A1A08 0%,#3A2510 100%); overflow:hidden; display:flex; align-items:center; }
+  .mock-fv::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%, rgba(160,112,80,0.2) 0%, transparent 60%); }
+  .mock-fv-content { position:relative; z-index:1; padding:48px 32px; max-width:520px; }
+  .mock-fv-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.4em; color:rgba(213,196,170,0.6); text-transform:uppercase; margin-bottom:16px; }
+  .mock-fv-title { font-family:'Noto Serif JP',serif; font-size:clamp(20px,3.5vw,28px); color:var(--white); line-height:1.8; margin-bottom:14px; font-weight:400; }
+  .mock-fv-title span { color:var(--cream-dark); }
+  .mock-fv-sub { font-size:12px; color:rgba(255,255,255,0.6); line-height:2.1; margin-bottom:22px; font-weight:300; }
+  .mock-fv-cta { display:inline-block; background:transparent; border:1px solid rgba(213,196,170,0.5); color:rgba(255,255,255,0.85); padding:10px 24px; font-size:11px; letter-spacing:0.12em; }
+
+  /* Story */
+  .mock-story { background:var(--white); padding:48px 32px; }
+  .mock-story-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.4em; color:var(--text-light); text-transform:uppercase; margin-bottom:12px; }
+  .mock-story-title { font-family:'Noto Serif JP',serif; font-size:22px; color:var(--brown); font-weight:400; line-height:1.7; margin-bottom:20px; }
+  .mock-story-layout { display:grid; grid-template-columns:1fr; gap:24px; }
+  @media(min-width:560px){ .mock-story-layout { grid-template-columns:1fr 1fr; gap:32px; align-items:center; } }
+  .mock-story-img { background:linear-gradient(135deg,var(--cream-mid),var(--cream-dark)); border-radius:4px; height:200px; display:flex; align-items:center; justify-content:center; font-size:56px; opacity:0.7; }
+  .mock-story-text { font-size:12px; color:var(--text-mid); line-height:2.2; font-weight:300; }
+  .mock-story-text p { margin-bottom:14px; }
+  .mock-story-sig { font-family:'Cormorant Garamond',serif; font-size:14px; letter-spacing:0.1em; color:var(--brown-light); margin-top:16px; }
+
+  /* Products */
+  .mock-products { background:var(--cream); padding:40px 32px; border-top:1px solid var(--border-light); }
+  .mock-products-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.4em; color:var(--text-light); text-transform:uppercase; margin-bottom:10px; }
+  .mock-products-title { font-family:'Noto Serif JP',serif; font-size:18px; color:var(--brown); font-weight:400; margin-bottom:24px; }
+  .mock-product-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+  @media(max-width:480px){ .mock-product-grid { grid-template-columns:1fr; } }
+  .mock-product-card { background:var(--white); border:1px solid var(--border-light); border-radius:4px; overflow:hidden; }
+  .mock-product-img { height:120px; display:flex; align-items:center; justify-content:center; font-size:40px; }
+  .mock-product-info { padding:14px; }
+  .mock-product-name { font-family:'Noto Serif JP',serif; font-size:13px; color:var(--text); margin-bottom:4px; font-weight:400; }
+  .mock-product-desc { font-size:10px; color:var(--text-light); line-height:1.8; font-weight:300; }
+
+  /* CTA */
+  .mock-cta { background:linear-gradient(135deg,var(--brown) 0%,var(--brown-mid) 100%); padding:48px 32px; text-align:center; }
+  .mock-cta-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.4em; color:rgba(213,196,170,0.6); margin-bottom:12px; }
+  .mock-cta-title { font-family:'Noto Serif JP',serif; font-size:18px; color:var(--white); font-weight:400; line-height:1.8; margin-bottom:16px; }
+  .mock-cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .mock-cta-btn-main { background:var(--cream); color:var(--brown); padding:12px 28px; font-size:12px; font-weight:700; letter-spacing:0.05em; }
+  .mock-cta-btn-sub { border:1px solid rgba(255,255,255,0.4); color:rgba(255,255,255,0.8); padding:10px 22px; font-size:12px; letter-spacing:0.05em; }
+
+  /* Footer mock */
+  .mock-footer { background:var(--black); padding:24px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  .mock-footer-brand { font-family:'Cormorant Garamond',serif; font-size:15px; letter-spacing:0.15em; color:rgba(255,255,255,0.5); }
+  .mock-footer-links { display:flex; gap:14px; }
+  .mock-footer-link { font-size:10px; color:rgba(255,255,255,0.3); letter-spacing:0.08em; }
+  .mock-footer-lang { font-size:10px; color:rgba(255,255,255,0.4); letter-spacing:0.1em; display:flex; gap:8px; }
+
+  /* SCOPE */
+  .scope-section { background:var(--white); border-top:1px solid var(--border-light); }
+  .scope-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:40px; }
+  @media(min-width:640px){ .scope-grid { grid-template-columns:1fr 1fr; gap:20px; } }
+
+  .scope-list { list-style:none; background:var(--cream); border:1px solid var(--border-light); border-radius:4px; padding:22px; }
+  .scope-list-title { font-size:11px; letter-spacing:0.2em; color:var(--text-light); margin-bottom:16px; font-family:'Cormorant Garamond',serif; }
+  .scope-item { display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--border-light); font-size:13px; color:var(--text-mid); font-weight:300; }
+  .scope-item:last-child { border-bottom:none; }
+  .scope-item::before { content:'—'; color:var(--cream-dark); font-size:12px; flex-shrink:0; }
+
+  .price-card { background:var(--black); border-radius:4px; overflow:hidden; }
+  .price-header { background:linear-gradient(135deg,var(--brown),var(--brown-mid)); padding:24px; }
+  .price-en { font-family:'Cormorant Garamond',serif; font-size:10px; letter-spacing:0.3em; color:rgba(255,255,255,0.6); margin-bottom:6px; }
+  .price-amount { font-size:30px; font-weight:700; color:var(--white); }
+  .price-amount span { font-size:13px; font-weight:300; opacity:0.7; }
+  .price-note-h { font-size:11px; color:rgba(255,255,255,0.6); margin-top:4px; font-weight:300; }
+  .price-body { padding:22px; }
+  .price-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.07); font-size:13px; }
+  .price-row:last-child { border-bottom:none; }
+  .price-row-label { color:rgba(255,255,255,0.55); font-weight:300; }
+  .price-row-val { color:var(--white); }
+  .price-footnote { font-size:11px; color:var(--text-light); line-height:2; margin-top:14px; font-weight:300; }
+
+  /* PORTFOLIO */
+  .portfolio-section { background:var(--cream-mid); border-top:1px solid var(--border); }
+  .portfolio-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:40px; }
+  @media(min-width:640px){ .portfolio-grid { grid-template-columns:1fr 1fr; } }
+  @media(min-width:1024px){ .portfolio-grid { grid-template-columns:repeat(3,1fr); } }
+
+  .portfolio-card { border:1px solid var(--border-light); border-radius:4px; overflow:hidden; text-decoration:none; color:inherit; display:block; background:var(--white); transition:transform 0.2s; }
+  .portfolio-card:hover { transform:translateY(-4px); box-shadow:0 10px 32px rgba(26,21,16,0.1); }
+  .portfolio-thumb { height:110px; display:flex; align-items:center; justify-content:center; font-size:38px; }
+  .portfolio-info { padding:16px; }
+  .portfolio-title { font-family:'Noto Serif JP',serif; font-size:13px; font-weight:400; color:var(--text); margin-bottom:4px; }
+  .portfolio-desc { font-size:12px; color:var(--text-mid); line-height:1.7; margin-bottom:6px; font-weight:300; }
+  .portfolio-url { font-size:10px; color:var(--brown-light); word-break:break-all; }
+
+  .cta-section { background:var(--brown); padding:72px 20px; text-align:center; }
+  .cta-en { font-family:'Cormorant Garamond',serif; font-size:11px; letter-spacing:0.4em; color:rgba(213,196,170,0.6); margin-bottom:16px; }
+  .cta-title { font-family:'Noto Serif JP',serif; font-size:clamp(20px,4vw,28px); color:var(--white); font-weight:400; line-height:1.8; margin-bottom:16px; }
+  .cta-title em { font-style:normal; color:var(--cream-mid); }
+  .cta-desc { font-size:14px; color:rgba(255,255,255,0.65); line-height:2; max-width:480px; margin:0 auto 32px; font-weight:300; }
+  .cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-cream { background:var(--cream); color:var(--brown); padding:14px 32px; border-radius:2px; font-size:13px; font-weight:700; text-decoration:none; letter-spacing:0.05em; }
+  .btn-outline { border:1px solid rgba(255,255,255,0.35); color:rgba(255,255,255,0.8); padding:12px 28px; border-radius:2px; font-size:13px; text-decoration:none; letter-spacing:0.05em; }
+
+  footer { background:var(--black); padding:24px 20px; text-align:center; }
+  footer p { font-size:11px; color:rgba(255,255,255,0.2); line-height:2; font-weight:300; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+  .hero-inner > * { animation:fadeUp 0.7s ease both; }
+  .hero-inner > *:nth-child(1){ animation-delay:0.05s; }
+  .hero-inner > *:nth-child(2){ animation-delay:0.18s; }
+  .hero-inner > *:nth-child(3){ animation-delay:0.32s; }
+  .hero-inner > *:nth-child(4){ animation-delay:0.46s; }
+  .hero-inner > *:nth-child(5){ animation-delay:0.60s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">K</div>
+    <span class="nav-text">食品系ブランド LP制作提案</span>
+  </div>
+  <div class="nav-badge">LIBRE.様専用</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-en">KAIROS — Brand LP Proposal for LIBRE.</div>
+    <h1 class="hero-title">
+      ブランドが生まれた背景、<br>
+      想い、空気感、温度感。<br>
+      <em>世界観ごと伝わるLP</em>を作ります。
+    </h1>
+    <p class="hero-sub">商品を並べるだけのLPではなく、「このブランドだから選びたい」と思える世界観をデザインとして落とし込みます。余白の使い方・写真の見せ方・文字組みまで含め、上質感のある食品系ブランドLPをご提案します。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">ブランドストーリー重視</span>
+      <span class="hero-tag">余白感・上質なデザイン</span>
+      <span class="hero-tag">WordPress実装</span>
+      <span class="hero-tag">多言語対応</span>
+      <span class="hero-tag">レスポンシブ</span>
+    </div>
+    <a href="#mock" class="hero-cta">LPイメージを見る →</a>
+  </div>
+</div>
+
+<!-- CONCEPT -->
+<section class="concept-section">
+  <div class="container">
+    <div class="sec-en">Design Concept</div>
+    <h2 class="sec-title">食品系ブランドLPで<em>大切にすること</em></h2>
+    <p class="sec-desc">商品の魅力だけでなく、ブランドの背景・想い・世界観が伝わる設計にこだわります。</p>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">📖</div>
+        <div class="concept-title">ブランドストーリーを最前面に</div>
+        <div class="concept-body">「なぜこのブランドが生まれたのか」「どんな想いで作っているか」をFV近くに配置。商品の前に「人」と「想い」を伝える構成にします。</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🖼️</div>
+        <div class="concept-title">余白と写真で世界観を作る</div>
+        <div class="concept-body">ご提供いただく写真・動画素材を最大限に活かす余白設計。情報を詰め込まず、ブランドの「空気感・温度感」が伝わるレイアウトにこだわります。</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🌍</div>
+        <div class="concept-title">多言語対応で海外にも届ける</div>
+        <div class="concept-body">日本語・英語（必要に応じて他言語）に対応。WordPressのプラグインを活用した管理しやすい多言語構成で実装します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCK LP -->
+<section class="mock-section" id="mock">
+  <div class="container">
+    <div class="sec-en">LP Mockup</div>
+    <h2 class="sec-title">制作イメージ</h2>
+    <p class="sec-desc">クリーム×ブラウン×余白感を基調にした、上質な食品系ブランドLPのイメージです。写真・テキストはご提供素材に差し替えます。</p>
+
+    <div class="mock-browser">
+      <div class="browser-bar">
+        <div class="b-dot" style="background:#FF5F57;"></div>
+        <div class="b-dot" style="background:#FEBC2E;"></div>
+        <div class="b-dot" style="background:#28C840;"></div>
+        <div class="b-url">○○brand.jp</div>
+      </div>
+
+      <!-- Nav -->
+      <div class="mock-nav">
+        <div class="mock-brand">○○ BRAND</div>
+        <span class="mock-nav-link">Story</span>
+        <span class="mock-nav-link">Products</span>
+        <span class="mock-nav-link">Shop</span>
+        <span class="mock-nav-link">Contact</span>
+        <span class="mock-nav-en">EN ｜ 日</span>
+      </div>
+
+      <!-- FV -->
+      <div class="mock-fv">
+        <div class="mock-fv-content">
+          <div class="mock-fv-en">From Our Kitchen to Your Table</div>
+          <div class="mock-fv-title">
+            丁寧に、誠実に。<br>
+            <span>食の記憶をつくる</span><br>
+            ブランドが生まれました。
+          </div>
+          <div class="mock-fv-sub">素材の声を聞きながら、ひとつひとつ手を込めて。あの頃の食卓の記憶を、現代の日常へ。</div>
+          <div class="mock-fv-cta">OUR STORY →</div>
+        </div>
+      </div>
+
+      <!-- Story -->
+      <div class="mock-story">
+        <div class="mock-story-en">Brand Story</div>
+        <div class="mock-story-title">なぜ、このブランドを<br>始めたのか。</div>
+        <div class="mock-story-layout">
+          <div class="mock-story-img">🍽️</div>
+          <div>
+            <div class="mock-story-text">
+              <p>祖母の台所には、いつも季節の香りがありました。手間を惜しまず、素材に向き合い、ただただ「おいしいもの」を作ることを楽しんでいた姿。</p>
+              <p>そんな記憶から、私たちのブランドは生まれました。便利さよりも誠実さを。スピードよりも丁寧さを。食べる人の笑顔のために、一歩ずつ。</p>
+            </div>
+            <div class="mock-story-sig">○○ Brand Founder</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="mock-products">
+        <div class="mock-products-en">Our Products</div>
+        <div class="mock-products-title">厳選した素材で作る、私たちの一品</div>
+        <div class="mock-product-grid">
+          <div class="mock-product-card">
+            <div class="mock-product-img" style="background:linear-gradient(135deg,#F5E8D0,#E0C898);">🫙</div>
+            <div class="mock-product-info">
+              <div class="mock-product-name">○○ジャム</div>
+              <div class="mock-product-desc">国産果実を低糖度で丁寧に炊き上げた、素材本来の味わい。</div>
+            </div>
+          </div>
+          <div class="mock-product-card">
+            <div class="mock-product-img" style="background:linear-gradient(135deg,#E8F0D8,#C0D898);">🌿</div>
+            <div class="mock-product-info">
+              <div class="mock-product-name">○○ドレッシング</div>
+              <div class="mock-product-desc">無添加・国産野菜を使用。サラダだけでなく料理全般に。</div>
+            </div>
+          </div>
+          <div class="mock-product-card">
+            <div class="mock-product-img" style="background:linear-gradient(135deg,#F0E0C8,#D8B080);">🍯</div>
+            <div class="mock-product-info">
+              <div class="mock-product-name">○○ソース</div>
+              <div class="mock-product-desc">熟成させた深みある味わい。料理の仕上げに一さじ。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mock-cta">
+        <div class="mock-cta-en">Visit Our Shop</div>
+        <div class="mock-cta-title">
+          2026年夏、<br>
+          新しい食の物語が始まります。
+        </div>
+        <div class="mock-cta-btns">
+          <div class="mock-cta-btn-main">お知らせを受け取る</div>
+          <div class="mock-cta-btn-sub">お問い合わせ</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mock-footer">
+        <div class="mock-footer-brand">○○ BRAND</div>
+        <div class="mock-footer-lang"><span>日本語</span><span>|</span><span>English</span></div>
+        <div class="mock-footer-links">
+          <span class="mock-footer-link">Privacy Policy</span>
+          <span class="mock-footer-link">Contact</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOPE & ESTIMATE -->
+<section class="scope-section">
+  <div class="container">
+    <div class="sec-en">Scope & Estimate</div>
+    <h2 class="sec-title">対応範囲と<em>お見積もり</em></h2>
+    <div class="scope-grid">
+      <div class="scope-list">
+        <div class="scope-list-title">Scope of Work</div>
+        <div class="scope-item">LPデザイン（ブランドストーリー重視の世界観設計）</div>
+        <div class="scope-item">WordPress実装・コーディング</div>
+        <div class="scope-item">レスポンシブ対応（PC・スマホ・タブレット）</div>
+        <div class="scope-item">問い合わせフォーム実装</div>
+        <div class="scope-item">多言語対応（日本語・英語）</div>
+        <div class="scope-item">動画埋め込み対応（必要に応じて）</div>
+        <div class="scope-item">修正対応3回まで</div>
+        <div class="scope-item">インボイス登録済み</div>
+      </div>
+      <div>
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-en">Estimate</div>
+            <div class="price-amount">132,000円<span>（税込）</span></div>
+            <div class="price-note-h">デザイン〜WordPress実装〜多言語対応まで</div>
+          </div>
+          <div class="price-body">
+            <div class="price-row"><div class="price-row-label">LPデザイン・世界観設計</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">WordPress実装</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">多言語対応（日英）</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">フォーム・動画埋め込み</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">修正対応</div><div class="price-row-val">3回まで</div></div>
+            <div class="price-row"><div class="price-row-label">インボイス</div><div class="price-row-val">登録済み</div></div>
+          </div>
+        </div>
+        <div class="price-footnote">※ 写真・文章・サーバー・ドメインはご提供いただけるとのことでスムーズに進行できます<br>※ ワイヤーはご相談しながら一緒に作成することも可能です<br>※ 夏頃の公開に向けて対応できます</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section">
+  <div class="container">
+    <div class="sec-en">Portfolio</div>
+    <h2 class="sec-title">制作実績</h2>
+    <div class="portfolio-grid">
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="portfolio-card">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,var(--cream),var(--cream-mid));">🏢</div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">LP・コーポレートサイト実績</div>
+          <div class="portfolio-desc">世界観・デザイン性を重視したLP・コーポレートの制作実績一覧</div>
+          <div class="portfolio-url">kairos-epsilon.github.io/kairos-portfolio/</div>
+        </div>
+      </a>
+      <a href="https://writeful.academy/" target="_blank" class="portfolio-card">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#F0F5FA,#D8E4EE);">🌐</div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Writeful Academy HP</div>
+          <div class="portfolio-desc">WordPress構築・レスポンシブ・多言語対応の実績</div>
+          <div class="portfolio-url">writeful.academy/</div>
+        </div>
+      </a>
+      <a href="https://kairos-epsilon.github.io/beauty-lp/" target="_blank" class="portfolio-card">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#F5EFF8,#E0D0E8);">✨</div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">美容サロン LP</div>
+          <div class="portfolio-desc">余白感・上質感を重視したデザイン・世界観LP実績</div>
+          <div class="portfolio-url">kairos-epsilon.github.io/beauty-lp/</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-en">Let's Create Together</div>
+  <h2 class="cta-title">
+    ブランドの世界観を、<br>
+    <em>丁寧にかたちにします。</em>
+  </h2>
+  <p class="cta-desc">写真・文章素材をもとに、ブランドの想いが伝わるLPを一緒に作りましょう。夏頃のオープンに向けてスムーズに進行できます。</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-cream">Kairosに相談する</a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="btn-outline">実績を見る</a>
+  </div>
+</section>
+
+<footer>
+  <p>Kairos ／ Webディレクター：渋谷俊久<br>この提案書はLIBRE.様専用の制作提案書です</p>
+</footer>
+
+</body>
+</html>
